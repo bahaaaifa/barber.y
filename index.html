@@ -222,7 +222,7 @@ async function checkAndBook(){
     const res = await fetch(CONFIG.webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date, time, name, phone })
+      body: body: JSON.stringify({ date, time, name, phone, action: "book" })
     });
     const data = await res.json();
 
