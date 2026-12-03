@@ -3,167 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>صالون حلاقة - حجز موعد</title>
+<title>صالون حلاقة - حجز وإلغاء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ivory:#F4EEE1;
-    --card:#FFFCF5;
-    --navy:#1C2B46;
-    --navy-soft:#3B4A68;
-    --red:#9E2B25;
-    --red-deep:#7C1F1B;
-    --line:#D8CDB2;
-    --mute:#6E6555;
+    --bg:#F5F3EE;
+    --card:#FFFFFF;
+    --ink:#131313;
+    --mute:#6B675F;
+    --accent:#3B2BFF;
+    --accent-ink:#F5F3EE;
+    --line:#E3DFD3;
+    --ok:#1E7A3A;
+    --err:#B3261E;
     color-scheme: light;
   }
   :root[data-theme="dark"]{
-    --ivory:#15130F;
-    --card:#1E1B15;
-    --navy:#F0E9D8;
-    --navy-soft:#C9BFA8;
-    --line:#352F22;
-    --mute:#9A8F75;
+    --bg:#121212;
+    --card:#1C1C1C;
+    --ink:#F5F3EE;
+    --mute:#9B968A;
+    --line:#2C2C2C;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ivory:#15130F;
-      --card:#1E1B15;
-      --navy:#F0E9D8;
-      --navy-soft:#C9BFA8;
-      --line:#352F22;
-      --mute:#9A8F75;
+      --bg:#121212;--card:#1C1C1C;--ink:#F5F3EE;--mute:#9B968A;--line:#2C2C2C;
     }
   }
   *{box-sizing:border-box;}
   html{scroll-padding-top:env(safe-area-inset-top,0px);}
   body{
-    margin:0;background:var(--ivory);color:var(--navy);
-    font-family:'Tajawal',system-ui,sans-serif;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
     padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+    padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));
     max-width:100%;overflow-x:hidden;
   }
-  header{padding:36px 20px 20px;text-align:center;}
-  .badge{
-    width:92px;height:92px;margin:0 auto 14px;border-radius:50%;
-    border:3px solid var(--navy);display:flex;align-items:center;justify-content:center;
-    position:relative;
-  }
-  .badge::before{
-    content:"";position:absolute;inset:6px;border:1px solid var(--red);border-radius:50%;
-  }
-  .badge span{font-size:1.9rem;}
+  header{padding:30px 20px 16px;text-align:center;}
   .shop-name{
-    font-family:'El Messiri',serif;font-weight:700;font-size:2.1rem;margin:0;color:var(--navy);
+    font-family:'Lalezar',sans-serif;font-weight:400;font-size:2.6rem;
+    margin:0;color:var(--accent);line-height:1.1;
   }
-  .shop-tag{
-    color:var(--mute);font-size:0.85rem;letter-spacing:1px;margin-top:6px;
+  .shop-tag{color:var(--mute);font-size:0.9rem;margin-top:6px;}
+  nav.tabs{
+    display:flex;gap:8px;margin:18px 20px 0;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:4px;
   }
-  .ornament{display:flex;align-items:center;gap:10px;justify-content:center;margin:18px auto 0;width:220px;}
-  .ornament div{flex:1;height:1px;background:var(--line);}
-  .ornament span{color:var(--red);font-size:0.8rem;}
+  .tab-btn{
+    flex:1;border:none;background:transparent;padding:10px;border-radius:9px;
+    font-family:inherit;font-weight:600;font-size:0.9rem;color:var(--mute);cursor:pointer;
+  }
+  .tab-btn.active{background:var(--accent);color:var(--accent-ink);}
   main{padding:18px 20px;}
-  .section-title{
-    font-family:'El Messiri',serif;font-weight:700;font-size:1.3rem;
-    text-align:center;margin:30px 0 16px;color:var(--navy);
-  }
+  section{display:none;}
+  section.active{display:block;}
+  .section-title{font-weight:700;font-size:1.05rem;margin:22px 0 12px;}
   .services{display:flex;flex-direction:column;gap:10px;}
   .svc{
     display:flex;justify-content:space-between;align-items:center;gap:12px;
-    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;cursor:pointer;
   }
-  .svc.active{border-color:var(--red);}
-  .svc-name{font-weight:700;font-size:0.98rem;color:var(--navy);}
+  .svc.active{border-color:var(--accent);border-width:2px;}
+  .svc-name{font-weight:600;font-size:0.97rem;}
   .svc-dur{color:var(--mute);font-size:0.78rem;margin-top:2px;}
-  .svc-price{
-    font-weight:700;color:var(--red-deep);white-space:nowrap;font-size:0.9rem;
-  }
-  .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--navy-soft);flex-shrink:0;}
-  .svc.active .dot{background:var(--red);border-color:var(--red);}
-  form{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:16px;margin-top:4px;
-  }
+  .svc-price{font-weight:700;color:var(--accent);white-space:nowrap;font-size:0.9rem;}
+  .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;}
+  .svc.active .dot{background:var(--accent);border-color:var(--accent);}
+  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:4px;}
   label{display:block;font-size:0.78rem;color:var(--mute);margin:10px 0 4px;}
   input,select{
     width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);
-    background:var(--ivory);color:var(--navy);font-family:inherit;font-size:0.95rem;
+    background:var(--bg);color:var(--ink);font-family:inherit;font-size:0.95rem;
   }
-  .status-msg{
-    margin-top:14px;padding:11px 14px;border-radius:9px;font-size:0.85rem;display:none;
+  .status-msg{margin-top:14px;padding:11px 14px;border-radius:9px;font-size:0.85rem;display:none;}
+  .status-msg.ok{display:block;background:#E3F3E8;color:var(--ok);}
+  .status-msg.err{display:block;background:#FBE7E5;color:var(--err);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .status-msg.ok{background:#17351F;color:#8FD6A3;}
+    :root:not([data-theme="light"]) .status-msg.err{background:#3A1A17;color:#F2A49E;}
   }
-  .status-msg.ok{display:block;background:#E4EFE1;color:#2B5B2C;}
-  .status-msg.err{display:block;background:#F7E3E1;color:var(--red-deep);}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .status-msg.ok{background:#1E3320;color:#A9D8A8;} :root:not([data-theme="light"]) .status-msg.err{background:#3A1F1D;color:#E7A8A3;} }
   .bar{
-    position:fixed;bottom:0;right:0;left:0;
-    padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));
+    position:fixed;bottom:0;right:0;left:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));
     background:var(--card);border-top:1px solid var(--line);
   }
-  .book-btn{
-    width:100%;background:var(--red);color:#FFF7EC;border:none;border-radius:10px;
+  .action-btn{
+    width:100%;background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
     padding:14px;font-weight:700;font-size:1rem;font-family:inherit;cursor:pointer;
   }
-  .book-btn:disabled{opacity:0.5;}
+  .action-btn:disabled{opacity:0.5;}
   footer{text-align:center;color:var(--mute);font-size:0.72rem;padding:16px;}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="badge"><span>✂️</span></div>
-  <p class="shop-name" id="shopName">صالون الاسم</p>
-  <p class="shop-tag" id="shopTag">حلاقة رجالية منذ الأصالة</p>
-  <div class="ornament"><div></div><span>◆</span><div></div></div>
+  <p class="shop-name" id="shopName">اسم الصالون</p>
+  <p class="shop-tag" id="shopTag">وصف قصير عن الصالون</p>
 </header>
 
-<main>
-  <p class="section-title">اختر خدمتك</p>
-  <div class="services" id="serviceList"></div>
+<nav class="tabs">
+  <button class="tab-btn active" id="tabBook" onclick="switchTab('book')">احجز موعد</button>
+  <button class="tab-btn" id="tabCancel" onclick="switchTab('cancel')">إلغاء موعد</button>
+</nav>
 
-  <p class="section-title">موعدك</p>
-  <form onsubmit="return false;">
-    <label>التاريخ</label>
-    <input type="date" id="bookDate" required>
-    <label>الوقت</label>
-    <select id="bookTime" required></select>
-    <label>الاسم</label>
-    <input type="text" id="custName" placeholder="اسمك" required>
-    <label>رقم الهاتف</label>
-    <input type="tel" id="custPhone" placeholder="12345678" required>
-    <div class="status-msg" id="statusMsg"></div>
-  </form>
+<main>
+  <section id="bookSection" class="active">
+    <p class="section-title">اختر خدمتك</p>
+    <div class="services" id="serviceList"></div>
+
+    <p class="section-title">موعدك</p>
+    <form onsubmit="return false;">
+      <label>التاريخ</label>
+      <input type="date" id="bookDate" required>
+      <label>الوقت</label>
+      <select id="bookTime" required></select>
+      <label>الاسم</label>
+      <input type="text" id="custName" placeholder="اسمك" required>
+      <label>رقم الهاتف</label>
+      <input type="tel" id="custPhone" placeholder="12345678" required>
+      <div class="status-msg" id="bookStatus"></div>
+    </form>
+  </section>
+
+  <section id="cancelSection">
+    <p class="section-title">إلغاء موعد محجوز</p>
+    <form onsubmit="return false;">
+      <label>التاريخ</label>
+      <input type="date" id="cancelDate" required>
+      <label>الوقت</label>
+      <select id="cancelTime" required></select>
+      <label>رقم الهاتف اللي حجزت فيه</label>
+      <input type="tel" id="cancelPhone" placeholder="12345678" required>
+      <div class="status-msg" id="cancelStatus"></div>
+    </form>
+  </section>
 </main>
 
 <div class="bar">
-  <button class="book-btn" id="bookBtn" onclick="checkAndBook()">تحقق واحجز الآن</button>
+  <button class="action-btn" id="bookBtn" onclick="checkAndBook()">تحقق واحجز الآن</button>
+  <button class="action-btn" id="cancelBtn" style="display:none;background:var(--err)" onclick="cancelBooking()">إلغاء الموعد</button>
 </div>
 
 <footer>حرفية أصيلة منذ البداية ✂️</footer>
 
 <script>
+// ============ إعدادات قابلة للتعديل ============
 const CONFIG = {
-  shopName: "صالون الاسم",
-  shopTag: "حلاقة رجالية منذ الأصالة",
-  whatsappNumber: "21622175366",
-  webhookUrl: "https://hook.eu1.make.com/yhcuc5u75luw3fokpyp4s8fp5i5gc27c",
+  shopName: "اسم الصالون",
+  shopTag: "وصف قصير عن الصالون",
+  whatsappNumber: "21612345678",
+  webhookUrl: "ضع رابط الـ Webhook هنا",
   services: [
-    { name: "قص شعر", duration: "٢٥ د", price: 15 },
-    { name: "تهذيب لحية", duration: "١٥ د", price: 10 },
-    { name: "باقة كاملة (شعر + لحية)", duration: "٤٠ د", price: 22 },
-    { name: "حلاقة أطفال", duration: "٢٠ د", price: 12 },
-    { name: "تصفيف + تدليك فروة الرأس", duration: "١٥ د", price: 8 }
+    { name: "قص شعر", duration: "", price: "" },
+    { name: "تهذيب لحية", duration: "", price: "" },
+    { name: "باقة كاملة (شعر + لحية)", duration: "", price: "" },
+    { name: "حلاقة أطفال", duration: "", price: "" },
+    { name: "تصفيف + تدليك فروة الرأس", duration: "", price: "" }
   ],
   timeSlots: ["09:00","09:45","10:30","11:15","12:00","12:45","13:30","14:15",
               "15:00","15:45","16:30","17:15","18:00","18:45","19:30","20:15","21:00"]
 };
+// ================================================
 
 document.getElementById('shopName').textContent = CONFIG.shopName;
 document.getElementById('shopTag').textContent = CONFIG.shopTag;
+
+function switchTab(tab){
+  document.getElementById('bookSection').classList.toggle('active', tab==='book');
+  document.getElementById('cancelSection').classList.toggle('active', tab==='cancel');
+  document.getElementById('tabBook').classList.toggle('active', tab==='book');
+  document.getElementById('tabCancel').classList.toggle('active', tab==='cancel');
+  document.getElementById('bookBtn').style.display = tab==='book' ? 'block' : 'none';
+  document.getElementById('cancelBtn').style.display = tab==='cancel' ? 'block' : 'none';
+}
 
 const selected = new Set();
 const listEl = document.getElementById('serviceList');
@@ -172,45 +187,49 @@ CONFIG.services.forEach((s,i)=>{
   row.className = 'svc';
   row.id = 'svc-'+i;
   row.onclick = ()=>{ selected.has(i) ? selected.delete(i) : selected.add(i); row.classList.toggle('active'); };
+  const priceText = s.price !== "" ? `${s.price} د.ت` : "";
   row.innerHTML = `
     <div class="dot"></div>
     <div style="flex:1">
       <div class="svc-name">${s.name}</div>
       <div class="svc-dur">${s.duration}</div>
     </div>
-    <div class="svc-price">${s.price} د.ت</div>`;
+    <div class="svc-price">${priceText}</div>`;
   listEl.appendChild(row);
 });
 
-const timeSelect = document.getElementById('bookTime');
-CONFIG.timeSlots.forEach(t=>{
-  const opt = document.createElement('option');
-  opt.value = t; opt.textContent = t;
-  timeSelect.appendChild(opt);
-});
+function fillTimeSelect(sel){
+  CONFIG.timeSlots.forEach(t=>{
+    const opt = document.createElement('option');
+    opt.value = t; opt.textContent = t;
+    sel.appendChild(opt);
+  });
+}
+fillTimeSelect(document.getElementById('bookTime'));
+fillTimeSelect(document.getElementById('cancelTime'));
 
-const dateInput = document.getElementById('bookDate');
-const today = new Date();
-dateInput.min = today.toISOString().split('T')[0];
+const todayStr = new Date().toISOString().split('T')[0];
+document.getElementById('bookDate').min = todayStr;
+document.getElementById('cancelDate').min = todayStr;
 
-function showStatus(type, msg){
-  const el = document.getElementById('statusMsg');
+function showStatus(elId, type, msg){
+  const el = document.getElementById(elId);
   el.className = 'status-msg ' + type;
   el.textContent = msg;
 }
 
 async function checkAndBook(){
-  const date = dateInput.value;
-  const time = timeSelect.value;
+  const date = document.getElementById('bookDate').value;
+  const time = document.getElementById('bookTime').value;
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
 
   if(!date || !name || !phone){
-    showStatus('err', 'الرجاء تعبئة التاريخ والاسم ورقم الهاتف');
+    showStatus('bookStatus','err','الرجاء تعبئة التاريخ والاسم ورقم الهاتف');
     return;
   }
   if(selected.size === 0){
-    showStatus('err', 'الرجاء اختيار خدمة واحدة على الأقل');
+    showStatus('bookStatus','err','الرجاء اختيار خدمة واحدة على الأقل');
     return;
   }
 
@@ -222,31 +241,63 @@ async function checkAndBook(){
     const res = await fetch(CONFIG.webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: body: JSON.stringify({ date, time, name, phone, action: "book" })
+      body: JSON.stringify({ date, time, name, phone, action: 'book' })
     });
     const data = await res.json();
 
     if(data.status === 'available'){
-      showStatus('ok', data.message || 'تم تأكيد حجزك بنجاح');
+      showStatus('bookStatus','ok', data.message || 'تم تأكيد حجزك بنجاح');
       let lines = [`*حجز جديد - ${CONFIG.shopName}*`, ''];
-      let total = 0;
       selected.forEach(i=>{
         const s = CONFIG.services[i];
-        lines.push(`- ${s.name} — ${s.price} د.ت`);
-        total += s.price;
+        lines.push(`- ${s.name}${s.price !== "" ? ` — ${s.price} د.ت` : ''}`);
       });
-      lines.push('', `*الإجمالي: ${total.toFixed(2)} د.ت*`, '');
-      lines.push(`الاسم: ${name}`, `الهاتف: ${phone}`, `التاريخ: ${date}`, `الوقت: ${time}`);
+      lines.push('', `الاسم: ${name}`, `الهاتف: ${phone}`, `التاريخ: ${date}`, `الوقت: ${time}`);
       const msg = encodeURIComponent(lines.join('\n'));
       window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
     } else {
-      showStatus('err', data.message || 'هذا الموعد محجوز، الرجاء اختيار وقت آخر');
+      showStatus('bookStatus','err', data.message || 'هذا الموعد محجوز، الرجاء اختيار وقت آخر');
     }
   } catch(e){
-    showStatus('err', 'تعذر التحقق من الموعد، حاول مرة أخرى');
+    showStatus('bookStatus','err','تعذر التحقق من الموعد، حاول مرة أخرى');
   } finally {
     btn.disabled = false;
     btn.textContent = 'تحقق واحجز الآن';
+  }
+}
+
+async function cancelBooking(){
+  const date = document.getElementById('cancelDate').value;
+  const time = document.getElementById('cancelTime').value;
+  const phone = document.getElementById('cancelPhone').value.trim();
+
+  if(!date || !phone){
+    showStatus('cancelStatus','err','الرجاء تعبئة التاريخ ورقم الهاتف');
+    return;
+  }
+
+  const btn = document.getElementById('cancelBtn');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ الإلغاء...';
+
+  try{
+    const res = await fetch(CONFIG.webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date, time, name: '', phone, action: 'cancel' })
+    });
+    const data = await res.json();
+
+    if(data.status === 'cancelled'){
+      showStatus('cancelStatus','ok', data.message || 'تم إلغاء الحجز بنجاح');
+    } else {
+      showStatus('cancelStatus','err', data.message || 'لم يتم العثور على حجز مطابق');
+    }
+  } catch(e){
+    showStatus('cancelStatus','err','تعذر الاتصال، حاول مرة أخرى');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إلغاء الموعد';
   }
 }
 </script>
