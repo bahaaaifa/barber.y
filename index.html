@@ -9,28 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F5F3EE;
-    --card:#FFFFFF;
-    --ink:#131313;
-    --mute:#6B675F;
-    --accent:#3B2BFF;
-    --accent-ink:#F5F3EE;
-    --line:#E3DFD3;
-    --ok:#1E7A3A;
-    --err:#B3261E;
+    --bg:#F5F3EE;--card:#FFFFFF;--ink:#131313;--mute:#6B675F;
+    --accent:#3B2BFF;--accent-ink:#F5F3EE;--line:#E3DFD3;--ok:#1E7A3A;--err:#B3261E;
     color-scheme: light;
   }
-  :root[data-theme="dark"]{
-    --bg:#121212;
-    --card:#1C1C1C;
-    --ink:#F5F3EE;
-    --mute:#9B968A;
-    --line:#2C2C2C;
-  }
+  :root[data-theme="dark"]{--bg:#121212;--card:#1C1C1C;--ink:#F5F3EE;--mute:#9B968A;--line:#2C2C2C;}
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#121212;--card:#1C1C1C;--ink:#F5F3EE;--mute:#9B968A;--line:#2C2C2C;
-    }
+    :root:not([data-theme="light"]){--bg:#121212;--card:#1C1C1C;--ink:#F5F3EE;--mute:#9B968A;--line:#2C2C2C;}
   }
   *{box-sizing:border-box;}
   html{scroll-padding-top:env(safe-area-inset-top,0px);}
@@ -42,30 +27,17 @@
     max-width:100%;overflow-x:hidden;
   }
   header{padding:30px 20px 16px;text-align:center;}
-  .shop-name{
-    font-family:'Lalezar',sans-serif;font-weight:400;font-size:2.6rem;
-    margin:0;color:var(--accent);line-height:1.1;
-  }
+  .shop-name{font-family:'Lalezar',sans-serif;font-weight:400;font-size:2.6rem;margin:0;color:var(--accent);line-height:1.1;}
   .shop-tag{color:var(--mute);font-size:0.9rem;margin-top:6px;}
-  nav.tabs{
-    display:flex;gap:8px;margin:18px 20px 0;background:var(--card);
-    border:1px solid var(--line);border-radius:12px;padding:4px;
-  }
-  .tab-btn{
-    flex:1;border:none;background:transparent;padding:10px;border-radius:9px;
-    font-family:inherit;font-weight:600;font-size:0.9rem;color:var(--mute);cursor:pointer;
-  }
+  nav.tabs{display:flex;gap:8px;margin:18px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;}
+  .tab-btn{flex:1;border:none;background:transparent;padding:10px;border-radius:9px;font-family:inherit;font-weight:600;font-size:0.9rem;color:var(--mute);cursor:pointer;}
   .tab-btn.active{background:var(--accent);color:var(--accent-ink);}
   main{padding:18px 20px;}
   section{display:none;}
   section.active{display:block;}
   .section-title{font-weight:700;font-size:1.05rem;margin:22px 0 12px;}
   .services{display:flex;flex-direction:column;gap:10px;}
-  .svc{
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:14px 16px;cursor:pointer;
-  }
+  .svc{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;}
   .svc.active{border-color:var(--accent);border-width:2px;}
   .svc-name{font-weight:600;font-size:0.97rem;}
   .svc-dur{color:var(--mute);font-size:0.78rem;margin-top:2px;}
@@ -74,25 +46,23 @@
   .svc.active .dot{background:var(--accent);border-color:var(--accent);}
   form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:4px;}
   label{display:block;font-size:0.78rem;color:var(--mute);margin:10px 0 4px;}
-  input,select{
-    width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);
-    background:var(--bg);color:var(--ink);font-family:inherit;font-size:0.95rem;
-  }
+  input,select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:0.95rem;}
   .status-msg{margin-top:14px;padding:11px 14px;border-radius:9px;font-size:0.85rem;display:none;}
   .status-msg.ok{display:block;background:#E3F3E8;color:var(--ok);}
   .status-msg.err{display:block;background:#FBE7E5;color:var(--err);}
+  .code-box{
+    margin-top:10px;padding:14px;border-radius:10px;background:var(--bg);border:1.5px dashed var(--accent);
+    text-align:center;display:none;
+  }
+  .code-box.show{display:block;}
+  .code-box span{font-weight:700;font-size:1.4rem;color:var(--accent);letter-spacing:2px;}
+  .code-box p{margin:4px 0 0;font-size:0.76rem;color:var(--mute);}
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]) .status-msg.ok{background:#17351F;color:#8FD6A3;}
     :root:not([data-theme="light"]) .status-msg.err{background:#3A1A17;color:#F2A49E;}
   }
-  .bar{
-    position:fixed;bottom:0;right:0;left:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));
-    background:var(--card);border-top:1px solid var(--line);
-  }
-  .action-btn{
-    width:100%;background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
-    padding:14px;font-weight:700;font-size:1rem;font-family:inherit;cursor:pointer;
-  }
+  .bar{position:fixed;bottom:0;right:0;left:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);}
+  .action-btn{width:100%;background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;padding:14px;font-weight:700;font-size:1rem;font-family:inherit;cursor:pointer;}
   .action-btn:disabled{opacity:0.5;}
   footer{text-align:center;color:var(--mute);font-size:0.72rem;padding:16px;}
 </style>
@@ -125,6 +95,10 @@
       <label>رقم الهاتف</label>
       <input type="tel" id="custPhone" placeholder="12345678" required>
       <div class="status-msg" id="bookStatus"></div>
+      <div class="code-box" id="codeBox">
+        <span id="codeValue"></span>
+        <p>احتفظ برمز التأكيد هذا، ربما تحتاجه لإلغاء الموعد لاحقاً</p>
+      </div>
     </form>
   </section>
 
@@ -137,6 +111,8 @@
       <select id="cancelTime" required></select>
       <label>رقم الهاتف اللي حجزت فيه</label>
       <input type="tel" id="cancelPhone" placeholder="12345678" required>
+      <label>رمز التأكيد</label>
+      <input type="text" id="cancelCode" placeholder="مثال: 4821" required>
       <div class="status-msg" id="cancelStatus"></div>
     </form>
   </section>
@@ -150,12 +126,11 @@
 <footer>حرفية أصيلة منذ البداية ✂️</footer>
 
 <script>
-// ============ إعدادات قابلة للتعديل ============
 const CONFIG = {
   shopName: "اسم الصالون",
   shopTag: "وصف قصير عن الصالون",
-  whatsappNumber: "21622175366",
-  webhookUrl: "https://hook.eu1.make.com/yhcuc5u75luw3fokpyp4s8fp5i5gc27c",
+  whatsappNumber: "21612345678",
+  webhookUrl: "ضع رابط الـ Webhook هنا",
   services: [
     { name: "قص شعر", duration: "", price: "" },
     { name: "تهذيب لحية", duration: "", price: "" },
@@ -166,7 +141,6 @@ const CONFIG = {
   timeSlots: ["09:00","09:45","10:30","11:15","12:00","12:45","13:30","14:15",
               "15:00","15:45","16:30","17:15","18:00","18:45","19:30","20:15","21:00"]
 };
-// ================================================
 
 document.getElementById('shopName').textContent = CONFIG.shopName;
 document.getElementById('shopTag').textContent = CONFIG.shopTag;
@@ -224,6 +198,8 @@ async function checkAndBook(){
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
 
+  document.getElementById('codeBox').classList.remove('show');
+
   if(!date || !name || !phone){
     showStatus('bookStatus','err','الرجاء تعبئة التاريخ والاسم ورقم الهاتف');
     return;
@@ -247,12 +223,17 @@ async function checkAndBook(){
 
     if(data.status === 'available'){
       showStatus('bookStatus','ok', data.message || 'تم تأكيد حجزك بنجاح');
+      if(data.code){
+        document.getElementById('codeValue').textContent = data.code;
+        document.getElementById('codeBox').classList.add('show');
+      }
       let lines = [`*حجز جديد - ${CONFIG.shopName}*`, ''];
       selected.forEach(i=>{
         const s = CONFIG.services[i];
         lines.push(`- ${s.name}${s.price !== "" ? ` — ${s.price} د.ت` : ''}`);
       });
       lines.push('', `الاسم: ${name}`, `الهاتف: ${phone}`, `التاريخ: ${date}`, `الوقت: ${time}`);
+      if(data.code) lines.push(`رمز التأكيد: ${data.code}`);
       const msg = encodeURIComponent(lines.join('\n'));
       window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank');
     } else {
@@ -270,9 +251,10 @@ async function cancelBooking(){
   const date = document.getElementById('cancelDate').value;
   const time = document.getElementById('cancelTime').value;
   const phone = document.getElementById('cancelPhone').value.trim();
+  const code = document.getElementById('cancelCode').value.trim();
 
-  if(!date || !phone){
-    showStatus('cancelStatus','err','الرجاء تعبئة التاريخ ورقم الهاتف');
+  if(!date || !phone || !code){
+    showStatus('cancelStatus','err','الرجاء تعبئة التاريخ ورقم الهاتف ورمز التأكيد');
     return;
   }
 
@@ -284,14 +266,14 @@ async function cancelBooking(){
     const res = await fetch(CONFIG.webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date, time, name: '', phone, action: 'cancel' })
+      body: JSON.stringify({ date, time, name: '', phone, action: 'cancel', code })
     });
     const data = await res.json();
 
     if(data.status === 'cancelled'){
       showStatus('cancelStatus','ok', data.message || 'تم إلغاء الحجز بنجاح');
     } else {
-      showStatus('cancelStatus','err', data.message || 'لم يتم العثور على حجز مطابق');
+      showStatus('cancelStatus','err', data.message || 'لم يتم العثور على حجز مطابق، تأكد من الرمز');
     }
   } catch(e){
     showStatus('cancelStatus','err','تعذر الاتصال، حاول مرة أخرى');
