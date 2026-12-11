@@ -457,7 +457,16 @@ async function handleBookingSubmit(e){
         document.getElementById('codeValue').textContent = data.code;
         document.getElementById('codeBox').classList.add('show');
       }
-      const waMessage =
+      const [y, m, d] = bookingState.selectedDate.split('-');
+const [hh, mm] = bookingState.selectedSlot.split(':');
+const startDT = `${y}${m}${d}T${hh}${mm}00`;
+const endDate = new Date(y, m-1, d, parseInt(hh), parseInt(mm)+45);
+const endDT = `${endDate.getFullYear()}${String(endDate.getMonth()+1).padStart(2,'0')}${String(endDate.getDate()).padStart(2,'0')}T${String(endDate.getHours()).padStart(2,'0')}${String(endDate.getMinutes()).padStart(2,'0')}00`;
+const calTitle = encodeURIComponent(`موعد في ${SALON_CONFIG.shopName || 'الصالون'}`);
+const calDetails = encodeURIComponent(`${service.name} — رمز التأكيد: ${data.code || ''}`);
+const calLink = `https://www.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${startDT}/${endDT}&details=${calDetails}&ctz=Africa/Tunis`;
+document.getElementById('codeBox').innerHTML += `<br><a href="${calLink}" target="_blank" class="btn-outline" style="margin-top:10px;display:inline-block;">📅 أضف الموعد لتقويمك</a>`;      
+   const waMessage =
         `السلام عليكم صالون حلاقة فلان الفلاني، نحب نأكّد موعدي:\n` +
         `• الاسم: ${clientName}\n` +
         `• الهاتف: ${clientPhone}\n` +
